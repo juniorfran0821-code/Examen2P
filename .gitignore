@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+.git/
+*.user
+*.suo
+.env
+appsettings.Development.json
+node_modules/
+publish/

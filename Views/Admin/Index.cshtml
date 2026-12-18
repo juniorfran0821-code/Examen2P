@@ -1,0 +1,72 @@
+@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityUser>
+@{
+    ViewData["Title"] = "Administracion de Usuarios";
+    var userRoles = ViewBag.UserRoles as Dictionary<string, IList<string>>;
+    var roles = ViewBag.Roles as List<string>;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Administracion de Usuarios y Roles</h2>
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Email</th>
+                <th>Roles actuales</th>
+                <th>Asignar rol</th>
+                <th>Quitar rol</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                var rolesActuales = userRoles != null && userRoles.ContainsKey(user.Id)
+                    ? userRoles[user.Id]
+                    : new List<string>();
+
+                <tr>
+                    <td>@user.Email</td>
+                    <td>
+                        @if (rolesActuales.Any())
+                        {
+                            @foreach (var r in rolesActuales)
+                            {
+                                <span class="badge bg-info text-dark me-1">@r</span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="text-muted">Sin rol</span>
+                        }
+                    </td>
+                    <td>
+                        <form asp-action="AsignarRol" method="post" class="d-flex gap-1">
+                            <input type="hidden" name="userId" value="@user.Id" />
+                            @Html.AntiForgeryToken()
+                            <select name="rol" class="form-select form-select-sm">
+                                @foreach (var r in (roles ?? new List<string>()).Where(x => x != null))
+                                {
+                                    <option value="@r">@r</option>
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-success">Asignar</button>
+                        </form>
+                    </td>
+                    <td>
+                        <form asp-action="QuitarRol" method="post" class="d-flex gap-1">
+                            <input type="hidden" name="userId" value="@user.Id" />
+                            @Html.AntiForgeryToken()
+                            <select name="rol" class="form-select form-select-sm">
+                                @foreach (var r in rolesActuales)
+                                {
+                                    <option value="@r">@r</option>
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-danger">Quitar</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,69 @@
+@{
+    ViewData["Title"] = "Reportes";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Reportes del Catalogo</h2>
+
+    <div class="row">
+        <div class="col-md-5">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Reporte A - Distribucion por tipo de contenido</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted small">
+                        Operadores LINQ: GroupBy, Select, OrderByDescending
+                    </p>
+                    <table class="table table-bordered table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Tipo de contenido</th>
+                                <th>Cantidad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in ViewBag.Distribucion)
+                            {
+                                <tr>
+                                    <td>@item.Tipo</td>
+                                    <td><strong>@item.Cantidad</strong></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Reporte B - Top 5 años con mayor contenido</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted small">
+                        Operadores LINQ: Where, GroupBy, Select, OrderByDescending, Take
+                    </p>
+                    <table class="table table-bordered table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Año</th>
+                                <th>Cantidad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in ViewBag.TopAnios)
+                            {
+                                <tr>
+                                    <td>@item.Anio</td>
+                                    <td><strong>@item.Cantidad</strong></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

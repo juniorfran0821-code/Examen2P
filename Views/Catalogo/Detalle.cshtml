@@ -1,0 +1,35 @@
+@model PrimeVideoApp.Models.Content
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container mt-4">
+    <a asp-action="Index" class="btn btn-secondary mb-3">Volver al catalogo</a>
+
+    <div class="card">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">@Model.Title</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Tipo</dt>
+                <dd class="col-sm-9">@Model.ContentType</dd>
+
+                <dt class="col-sm-3">Año de lanzamiento</dt>
+                <dd class="col-sm-9">@(Model.ReleaseYear?.ToString() ?? "No disponible")</dd>
+
+                <dt class="col-sm-3">Clasificacion</dt>
+                <dd class="col-sm-9">@(Model.Rating ?? "No disponible")</dd>
+
+                <dt class="col-sm-3">Duracion</dt>
+                <dd class="col-sm-9">@(Model.DurationText ?? "No disponible")</dd>
+
+                <dt class="col-sm-3">Fecha de agregado</dt>
+                <dd class="col-sm-9">@(Model.DateAdded?.ToString("dd/MM/yyyy") ?? "No disponible")</dd>
+
+                <dt class="col-sm-3">Descripcion</dt>
+                <dd class="col-sm-9">@(Model.Description ?? "Sin descripcion disponible.")</dd>
+            </dl>
+        </div>
+    </div>
+</div>

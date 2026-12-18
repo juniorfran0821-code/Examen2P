@@ -1,0 +1,79 @@
+@model IEnumerable<PrimeVideoApp.Models.Content>
+@{
+    ViewData["Title"] = "Catalogo PrimeVideo";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">Catalogo de PrimeVideo</h2>
+
+    <form method="get" asp-action="Index" class="row g-2 mb-4">
+        <div class="col-md-4">
+            <input type="text" name="filtroTitulo" value="@ViewBag.FiltroTitulo"
+                   placeholder="Buscar por titulo..." class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <select name="filtroTipo" class="form-select">
+                <option value="">-- Todos los tipos --</option>
+                @{
+                    var tipos = new[] {
+                        new { Val = "MOVIE",   Texto = "Pelicula (MOVIE)" },
+                        new { Val = "TV_SHOW", Texto = "Serie (TV_SHOW)" },
+                        new { Val = "OTHER",   Texto = "Otro (OTHER)" }
+                    };
+                    foreach (var t in tipos)
+                    {
+                        if (ViewBag.FiltroTipo == t.Val)
+                        {
+                            <option value="@t.Val" selected>@t.Texto</option>
+                        }
+                        else
+                        {
+                            <option value="@t.Val">@t.Texto</option>
+                        }
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+        </div>
+        <div class="col-md-2">
+            <a asp-action="Index" class="btn btn-secondary w-100">Limpiar</a>
+        </div>
+    </form>
+
+    <p class="text-muted">Mostrando <strong>@ViewBag.TotalResultados</strong> resultados</p>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Titulo</th>
+                    <th>Tipo</th>
+                    <th>Año</th>
+                    <th>Clasificacion</th>
+                    <th>Duracion</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Title</td>
+                        <td>@item.ContentType</td>
+                        <td>@(item.ReleaseYear?.ToString() ?? "-")</td>
+                        <td>@(item.Rating ?? "-")</td>
+                        <td>@(item.DurationText ?? "-")</td>
+                        <td>
+                            <a asp-action="Detalle" asp-route-id="@item.Id"
+                               class="btn btn-sm btn-info">Ver detalle</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

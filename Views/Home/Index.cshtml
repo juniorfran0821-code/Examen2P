@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
+<div class="container mt-4 text-center">
+    <h1 class="display-5">Bienvenido a PrimeVideo</h1>
+    <p class="lead">Plataforma de contenido audiovisual</p>
+    <hr />
+
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <p>Estas autenticado. Explora el catalogo o revisa los reportes.</p>
+        <a asp-controller="Catalogo" asp-action="Index" class="btn btn-primary btn-lg me-2">
+            Ver Catalogo
+        </a>
+        @if (User.IsInRole("Administrador"))
+        {
+            <a asp-controller="Reportes" asp-action="Index" class="btn btn-success btn-lg">
+                Ver Reportes
+            </a>
+        }
+    }
+    else
+    {
+        <p>Inicia sesion para acceder al catalogo de contenido.</p>
+        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-primary btn-lg me-2">
+            Iniciar sesion
+        </a>
+        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-secondary btn-lg">
+            Registrarse
+        </a>
+    }
+</div>
